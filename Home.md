@@ -1,6 +1,6 @@
 Welcome to the grbl_port_opencm3 wiki!
 
-**# Pinout**
+# **Pinout**   
 The effort when choosing the pinout to be used was to get as near as possible to the arduino pinout used in GRBL, in order to be able to re-use existing and cheap shields with as few reconnection as possible. 
 Still, it is possible to change the pinout by acting on the cpu map file, but taking special care to the input pins that use interrupts. For more information about these read the "Technical issues and resolution" paragraph.
 
@@ -34,7 +34,7 @@ PA_5  <--> spindle direction
 PC_1 <--> coolant_flood  
 PC_2 <--> coolant_mist  
 
-**# Technical issues and resolution**
+# **Technical issues and resolution**
 ## Non-volatile memory
 ## Interrupt lines and muxing
 
