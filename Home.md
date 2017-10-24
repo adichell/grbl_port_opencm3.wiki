@@ -8,19 +8,19 @@ While some successful tests have been executed, there is still need to test it i
 In order to achieve the same functionality of GRBL on Arduino, some issues had to be solved. In the following paragraphs the main issues and the solution are presented, in order to clarify the status and a bit of the way the code works.
 
 ## Non-volatile memory  
-A fundamental difference between the two boards is the type on Non-Volatile memory used. While Arduino uses EEPROM, the NUCLEOF401 uses a FLASH memory. 
-The Non-Volatile memory is used to store both the application code/data and various settings or parameters (let's call all of them "settings" for now).  
+A fundamental difference between the two boards is the type on Non-Volatile memory used. While Arduino uses EEPROM, the NUCLEOF401 uses a FLASH memory.  
+The Non-Volatile memory is used to store both the application code/data and various settings or parameters (let's call all of them "settings" for now).    
 This is done also in the FLASH of this board, but different sectors are used, since the settings may need to be changed, while the code is stored as it is for a fixed build.  
-The flash memory of this board can only be written by clearing the bits to zero, while to set a one the whole sector needs to be erased, i.e. all bits are set to one at the same time.
-To achieve the re-writing of values that change the bits from zero to one, two flash sectors and a sort of finite state machine have been used.
-Another side effect of using the flash is that if a read operation is performed on the flash while a write or an erase operation is performed, the processor gets stalled. This poses a problem, since the GRBL application needs to get real time commands (like a reset commanded by the user) without loosing any of them. 
+The flash memory of this board can only be written by clearing the bits to zero, while to set a one the whole sector needs to be erased, i.e. all bits are set to one at the same time.  
+To achieve the re-writing of values that change the bits from zero to one, two flash sectors and a sort of finite state machine have been used.  
+Another side effect of using the flash is that if a read operation is performed on the flash while a write or an erase operation is performed, the processor gets stalled. This poses a problem, since the GRBL application needs to get real time commands (like a reset commanded by the user) without loosing any of them.  
 Since the code is stored into the flash, a write or an erase operation would definitively stall the processor when the code is fetched from the flash. So, in order to avoid this, critical part of the code is copied in RAM at the startup of the application, and then fecthed from there by the processor. This solves this issue, or so it seems.  
 
 ## Interrupt lines and muxing  
 TO BE DONE (I'll do it after a bit of rest).
 
 # **Pinout**   
-The effort when choosing the pinout to be used was to get as near as possible to the arduino pinout used in GRBL, in order to be able to re-use existing and cheap shields with as few reconnection as possible. 
+The effort when choosing the pinout to be used was to get as near as possible to the arduino pinout used in GRBL, in order to be able to re-use existing and cheap shields with as few reconnection as possible.  
 Still, it is possible to change the pinout by acting on the cpu map file, but taking special care to the input pins that use interrupts. For more information about these read the "Technical issues and resolution" paragraph.
 
 ## Inputs:
