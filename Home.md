@@ -17,7 +17,12 @@ Another side effect of using the flash is that if a read operation is performed 
 Since the code is stored into the flash, a write or an erase operation would definitively stall the processor when the code is fetched from the flash. So, in order to avoid this, critical part of the code is copied in RAM at the startup of the application, and then fecthed from there by the processor. This solves this issue, or so it seems.  
 
 ## Interrupt lines and muxing  
-TO BE DONE (I'll do it after a bit of rest).
+The GRBL application uses some input IOs with interrupts associated to edge of the change of state of the logic value.  
+A well defined number of external interrupts lines (EXTI) are present in the microcontroller, 16 in the case of the STM32F401xE, while there are much more IOs, divided in ports (port A, port B, etc.) of 16 bits each.  
+So a muxing scheme is necessary to interface IOs and EXTI lines, and in the case of STM32F401xE the bits 0 of each IO port are muxed in the same EXTI0 line, the bits 1 of each IO port are muxed in EXTI1 line, and so on.  
+The effect is that just one bit n can be used for EXTIn, where n goes from 0 to 15. As an example, PC0 and PB0 pins cannot be used at the same time as external interrupt pins.
+For the porting this may not seem a big problem, but since the effort was to use the same pinout of the existing GRBL, using the arduino connectors, with the evident advantage of being able to reuse existing motor driving shields without any re-connection.  
+The muxing and the arrangement of the IOs made this impossible, but as few pins as possible are to be used outside of the arduino connectors.
 
 # **Pinout**   
 The effort when choosing the pinout to be used was to get as near as possible to the arduino pinout used in GRBL, in order to be able to re-use existing and cheap shields with as few reconnection as possible.  
