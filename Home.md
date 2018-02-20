@@ -28,6 +28,10 @@ The muxing and the arrangement of the IOs made this impossible, but as few pins 
 The effort when choosing the pinout to be used was to get as near as possible to the arduino pinout used in GRBL, in order to be able to re-use existing and cheap shields with as few reconnection as possible.  
 Still, it is possible to change the pinout by acting on the cpu map file, but taking special care to the input pins that use interrupts. For more information about these read the "Technical issues and resolution" paragraph.
 
+The following image shows the chosen pin disposition on Nucleo F401 arduino connectors.
+
+[[grbl_port_nucleo_pinout_1.jpg|frame|align=center]]
+
 ## Inputs:
 
 PC_7 <--> limit x  
